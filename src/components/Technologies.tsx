@@ -15,6 +15,7 @@ import {
   siVitest,
   siZod,
 } from 'simple-icons'
+import MetallicPaint from './MetallicPaint'
 
 const technologies = [
   { name: 'HTML', icon: siHtml5 },
@@ -79,12 +80,30 @@ export default function Technologies() {
       aria-labelledby="technologies-title"
       className="relative border-y border-white/10 bg-[#09090b] px-4 py-14 text-white md:px-[3vw] md:py-20"
     >
-      <h2
-        id="technologies-title"
-        className="mb-12 text-center font-display text-[2rem] leading-none tracking-wide md:mb-20 md:text-[3.4rem]"
-      >
-        Technologies I Work With
-      </h2>
+      <div className="mb-12 md:mb-20">
+        <h2
+          id="technologies-title"
+          className="sr-only text-center font-display text-[2rem] uppercase leading-none motion-reduce:not-sr-only md:text-[3.4rem]"
+        >
+          Technologies I Work With
+        </h2>
+
+        <div
+          aria-hidden="true"
+          className="mx-auto h-12 w-full max-w-[44rem] motion-reduce:hidden md:h-[4.25rem]"
+        >
+          <MetallicPaint
+            text="TECHNOLOGIES I WORK WITH"
+            fontFamily='"Bebas Neue", sans-serif'
+            fontWeight={400}
+            color="#ffffff"
+            scale={0.92}
+            speed={0.55}
+            mouseTilt={0}
+            intro={false}
+          />
+        </div>
+      </div>
 
       <div className="technology-marquee__viewport overflow-hidden">
         <div className="technology-marquee__track flex w-max">
