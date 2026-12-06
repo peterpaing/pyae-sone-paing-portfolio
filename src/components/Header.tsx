@@ -9,7 +9,7 @@ const navItems = [
 
 export default function Header() {
   return (
-    <header className="relative z-10 flex justify-center px-4 py-6">
+    <header className="fixed inset-x-0 top-[3px] z-50 flex justify-center px-4 text-white">
       <GooeyNav items={navItems} />
     </header>
   )

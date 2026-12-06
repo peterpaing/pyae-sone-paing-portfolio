@@ -53,19 +53,28 @@ export default function App() {
   const { size, strapLength } = cardSettings[screenSize]
 
   return (
-    <div
-      id="home"
-      className="relative isolate min-h-screen bg-[#09090b] text-white"
-    >
-      <div aria-hidden="true" className="absolute inset-0 -z-10 overflow-hidden">
-        <LightRays raysOrigin="top-center" />
-      </div>
+    <main className="min-h-screen bg-[#09090b] text-white">
+      <Header />
 
-      <div className="md:absolute md:inset-x-0 md:top-0 md:z-20">
-        <Header />
-      </div>
+      <div id="home" className="relative isolate pt-16 md:pt-0">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 -z-10 overflow-hidden"
+          style={{
+            maskImage:
+              'radial-gradient(ellipse 60% 110% at 50% 0%, #000 10%, transparent 92%)',
+          }}
+        >
+          <LightRays
+            raysOrigin="top-center"
+            lightSpread={0.38}
+            haze={0.1}
+            atmosphere={0.55}
+            opacity={0.85}
+            followMouse={false}
+          />
+        </div>
 
-      <main>
         <Hero>
           <Lanyard
             frontImage={portrait}
@@ -75,13 +84,13 @@ export default function App() {
             intro={false}
           />
         </Hero>
+      </div>
 
-        <Technologies />
-        <About />
-        <Projects />
-        <Certificates />
-        <Services />
-      </main>
-    </div>
+      <Technologies />
+      <About />
+      <Projects />
+      <Certificates />
+      <Services />
+    </main>
   )
 }

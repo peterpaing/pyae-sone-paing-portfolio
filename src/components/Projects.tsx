@@ -51,6 +51,7 @@ export default function Projects() {
   const sectionRef = useRef<HTMLElement>(null)
   const viewportRef = useRef<HTMLDivElement>(null)
   const [firstProject, setFirstProject] = useState(0)
+  const [isFolderOpen, setIsFolderOpen] = useState(false)
   const layout = useSyncExternalStore(subscribeToLayout, getLayout)
   const navigate = useNavigate()
   const { hash } = useLocation()
@@ -77,7 +78,7 @@ export default function Projects() {
   }, [hash])
 
   return (
-      <section
+    <section
       ref={sectionRef}
       id="projects"
       aria-labelledby="projects-title"
@@ -90,15 +91,11 @@ export default function Projects() {
         Selected Projects
       </h2>
 
-      {isLaptop ? (
-        <p className="mt-3 text-center text-sm text-white/65 min-[1040px]:hidden">
-          Swipe to browse. Tap a project to view its details.
-        </p>
-      ) : (
-        <p className="mt-3 text-center text-sm text-white/65">
-          Tap a project preview to view its details.
-        </p>
-      )}
+      <p className="mt-3 text-center text-sm text-white/65 min-[1040px]:hidden">
+        {isFolderOpen
+          ? 'Tap a project preview to view its details.'
+          : 'Tap the folder to see my projects.'}
+      </p>
 
       <div
         ref={viewportRef}
@@ -122,9 +119,10 @@ export default function Projects() {
             layout="row"
             color="#626b7a"
             size={folderSize}
-            defaultOpen
-            open={isLaptop ? undefined : true}
+            open={isFolderOpen}
+            onOpenChange={setIsFolderOpen}
             openOn="click"
+            peek={false}
             closeOnOutsideClick={false}
             draggable={false}
             zoomOnClick={false}
@@ -151,7 +149,10 @@ export default function Projects() {
             Previous
           </button>
 
-          <span aria-live="polite" className="text-center text-sm tabular-nums text-white/65">
+          <span
+            aria-live="polite"
+            className="text-center text-sm tabular-nums text-white/65"
+          >
             {pageSize === 1 ? end : `${start + 1}–${end}`} of {projects.length}
           </span>
 
