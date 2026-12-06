@@ -51,10 +51,10 @@ export default function About() {
 
   return (
     <section
-      id="about"
-      aria-labelledby="about-title"
-      className="relative bg-[#09090b] px-6 py-16 text-white md:py-24 lg:px-[10vw]"
-    >
+        id="about"
+        aria-labelledby="about-title"
+        className="relative border-b border-white/10 bg-[#09090b] px-6 py-16 text-white md:py-24 lg:px-[10vw]"
+        >
       <div className="mx-auto grid max-w-7xl items-center gap-10 md:grid-cols-2 lg:gap-16">
         <div className="md:order-2">
           <h2

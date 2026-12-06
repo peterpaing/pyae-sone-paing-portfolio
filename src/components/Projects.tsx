@@ -1,0 +1,170 @@
+import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
+import { useLocation, useNavigate } from 'react-router'
+import { projects } from '../data/projects'
+import Folder from './Folder'
+
+const tabletQuery = '(min-width: 768px)'
+const laptopQuery = '(min-width: 1024px)'
+
+function getLayout() {
+  if (window.matchMedia(laptopQuery).matches) return 'laptop'
+  if (window.matchMedia(tabletQuery).matches) return 'tablet'
+  return 'phone'
+}
+
+function subscribeToLayout(onChange: () => void) {
+  const tablet = window.matchMedia(tabletQuery)
+  const laptop = window.matchMedia(laptopQuery)
+
+  tablet.addEventListener('change', onChange)
+  laptop.addEventListener('change', onChange)
+
+  return () => {
+    tablet.removeEventListener('change', onChange)
+    laptop.removeEventListener('change', onChange)
+  }
+}
+
+const folderItems = projects.map((project) => ({
+  title: project.title,
+  content: (
+    <div className="flex h-full flex-col bg-zinc-950 text-white">
+      <img
+        src={project.image}
+        alt=""
+        draggable={false}
+        className="min-h-0 w-full flex-1 object-cover object-top"
+      />
+      <span className="flex min-h-12 items-center justify-center px-2 py-2 text-center text-lg font-semibold leading-tight">
+        {project.title}
+      </span>
+    </div>
+  ),
+}))
+
+const browseButtonClass =
+  'min-h-11 rounded-full border border-white/20 px-4 text-sm font-medium ' +
+  'hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-4 ' +
+  'focus-visible:outline-blue-400 disabled:opacity-35 disabled:hover:bg-transparent'
+
+export default function Projects() {
+  const sectionRef = useRef<HTMLElement>(null)
+  const viewportRef = useRef<HTMLDivElement>(null)
+  const [firstProject, setFirstProject] = useState(0)
+  const layout = useSyncExternalStore(subscribeToLayout, getLayout)
+  const navigate = useNavigate()
+  const { hash } = useLocation()
+
+  const isLaptop = layout === 'laptop'
+  const pageSize = layout === 'tablet' ? 2 : 1
+  const start = isLaptop ? 0 : Math.floor(firstProject / pageSize) * pageSize
+  const end = isLaptop ? projects.length : Math.min(start + pageSize, projects.length)
+  const visibleItems = isLaptop ? folderItems : folderItems.slice(start, end)
+  const folderSize = isLaptop ? 1.45 : layout === 'tablet' ? 1.3 : 1.1
+
+  useEffect(() => {
+    const viewport = viewportRef.current
+
+    if (isLaptop && viewport) {
+      viewport.scrollLeft = (viewport.scrollWidth - viewport.clientWidth) / 2
+    }
+  }, [isLaptop])
+
+  useEffect(() => {
+    if (hash === '#projects') {
+      sectionRef.current?.scrollIntoView({ block: 'start' })
+    }
+  }, [hash])
+
+  return (
+      <section
+      ref={sectionRef}
+      id="projects"
+      aria-labelledby="projects-title"
+      className="relative border-b border-white/10 bg-[#09090b] px-5 py-16 text-white md:px-10 md:py-24"
+    >
+      <h2
+        id="projects-title"
+        className="text-center font-display text-5xl leading-none md:text-6xl"
+      >
+        Selected Projects
+      </h2>
+
+      {isLaptop ? (
+        <p className="mt-3 text-center text-sm text-white/65 min-[1040px]:hidden">
+          Swipe to browse. Tap a project to view its details.
+        </p>
+      ) : (
+        <p className="mt-3 text-center text-sm text-white/65">
+          Tap a project preview to view its details.
+        </p>
+      )}
+
+      <div
+        ref={viewportRef}
+        className={
+          isLaptop
+            ? 'mx-auto mt-6 max-w-6xl overflow-x-auto'
+            : 'mx-auto mt-4'
+        }
+      >
+        <div
+          className={
+            isLaptop
+              ? 'grid min-h-[26rem] min-w-[60rem] place-items-center pb-8 pt-16'
+              : 'grid place-items-center pb-4 pt-20 md:pb-6 md:pt-24'
+          }
+        >
+          <Folder
+            key={isLaptop ? 'laptop' : `${layout}-${start}`}
+            label="Projects"
+            items={visibleItems}
+            layout="row"
+            color="#626b7a"
+            size={folderSize}
+            defaultOpen
+            open={isLaptop ? undefined : true}
+            openOn="click"
+            closeOnOutsideClick={false}
+            draggable={false}
+            zoomOnClick={false}
+            intro={false}
+            onItemClick={(_, index) => {
+              const project = projects[start + index]
+
+              if (project) {
+                void navigate(`/projects/${project.slug}`)
+              }
+            }}
+          />
+        </div>
+      </div>
+
+      {!isLaptop && (
+        <div className="mx-auto mt-4 flex max-w-sm items-center justify-between gap-3">
+          <button
+            type="button"
+            disabled={start === 0}
+            onClick={() => setFirstProject(Math.max(0, start - pageSize))}
+            className={browseButtonClass}
+          >
+            Previous
+          </button>
+
+          <span aria-live="polite" className="text-center text-sm tabular-nums text-white/65">
+            {pageSize === 1 ? end : `${start + 1}–${end}`} of {projects.length}
+          </span>
+
+          <button
+            type="button"
+            disabled={end >= projects.length}
+            onClick={() => setFirstProject(end)}
+            className={browseButtonClass}
+          >
+            Next
+          </button>
+        </div>
+      )}
+    </section>
+  )
+}
