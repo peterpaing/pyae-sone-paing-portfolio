@@ -81,7 +81,7 @@ export default function Projects() {
       ref={sectionRef}
       id="projects"
       aria-labelledby="projects-title"
-      className="relative border-b border-white/10 bg-[#09090b] px-5 py-16 text-white md:px-10 md:py-24"
+      className="relative border-b border-white/10 bg-[#09090b] px-5 py-16 text-white md:px-10 md:py-24 lg:pb-16"
     >
       <h2
         id="projects-title"
