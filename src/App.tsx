@@ -2,6 +2,7 @@ import Header from './components/Header'
 import Hero from './components/Hero'
 import LightRays from './components/LightRays'
 import Lanyard from './components/Lanyard'
+import Technologies from './components/Technologies'
 
 const portraits = import.meta.glob<string>('./assets/profile.png', {
   eager: true,
@@ -32,6 +33,7 @@ export default function App() {
             intro={false}
           />
         </Hero>
+        <Technologies />
       </main>
     </div>
   )

@@ -3,3 +3,46 @@
 @theme {
   --font-display: "Bebas Neue", "Arial Narrow", sans-serif;
 }
+
+@keyframes technology-scroll-right {
+  from {
+    transform: translateX(-50%);
+  }
+
+  to {
+    transform: translateX(0);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .technology-marquee__viewport {
+    mask-image: linear-gradient(
+      to right,
+      transparent,
+      black 2.5%,
+      black 97.5%,
+      transparent
+    );
+  }
+
+  .technology-marquee__track {
+    animation: technology-scroll-right 42s linear infinite;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .technology-marquee__track {
+    width: 100%;
+  }
+
+  .technology-marquee__row {
+    width: 100%;
+    flex-wrap: wrap;
+    justify-content: center;
+    padding-right: 0;
+  }
+
+  .technology-marquee__row[aria-hidden='true'] {
+    display: none;
+  }
+}
