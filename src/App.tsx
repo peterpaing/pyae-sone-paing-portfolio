@@ -7,6 +7,7 @@ import Technologies from './components/Technologies'
 import About from './components/About'
 import Projects from './components/Projects'
 import Certificates from './components/Certificates'
+import Services from './components/Services'
 
 const portraits = import.meta.glob<string>('./assets/profile.png', {
   eager: true,
@@ -79,6 +80,7 @@ export default function App() {
         <About />
         <Projects />
         <Certificates />
+        <Services />
       </main>
     </div>
   )
