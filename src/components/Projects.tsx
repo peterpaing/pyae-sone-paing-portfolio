@@ -4,24 +4,24 @@ import { projects } from '../data/projects'
 import Folder from './Folder'
 
 const tabletQuery = '(min-width: 768px)'
-const laptopQuery = '(min-width: 1024px)'
+const desktopQuery = '(min-width: 1024px)'
 
 function getLayout() {
-  if (window.matchMedia(laptopQuery).matches) return 'laptop'
+  if (window.matchMedia(desktopQuery).matches) return 'desktop'
   if (window.matchMedia(tabletQuery).matches) return 'tablet'
-  return 'phone'
+  return 'mobile'
 }
 
 function subscribeToLayout(onChange: () => void) {
   const tablet = window.matchMedia(tabletQuery)
-  const laptop = window.matchMedia(laptopQuery)
+  const desktop = window.matchMedia(desktopQuery)
 
   tablet.addEventListener('change', onChange)
-  laptop.addEventListener('change', onChange)
+  desktop.addEventListener('change', onChange)
 
   return () => {
     tablet.removeEventListener('change', onChange)
-    laptop.removeEventListener('change', onChange)
+    desktop.removeEventListener('change', onChange)
   }
 }
 
@@ -60,24 +60,42 @@ export default function Projects() {
   const viewportRef = useRef<HTMLDivElement>(null)
   const [firstProject, setFirstProject] = useState(0)
   const [isFolderOpen, setIsFolderOpen] = useState(false)
+  const [responsiveFolderSize, setResponsiveFolderSize] = useState(0.58)
   const layout = useSyncExternalStore(subscribeToLayout, getLayout)
   const navigate = useNavigate()
   const { hash } = useLocation()
 
-  const isLaptop = layout === 'laptop'
-  const pageSize = layout === 'tablet' ? 2 : 1
-  const start = isLaptop ? 0 : Math.floor(firstProject / pageSize) * pageSize
-  const end = isLaptop ? projects.length : Math.min(start + pageSize, projects.length)
-  const visibleItems = isLaptop ? folderItems : folderItems.slice(start, end)
-  const folderSize = isLaptop ? 1.45 : layout === 'tablet' ? 1.3 : 1.1
+  const isDesktop = layout === 'desktop'
+  const isTablet = layout === 'tablet'
+  const pageSize = isTablet ? 4 : 3
+  const start = isDesktop ? 0 : Math.floor(firstProject / pageSize) * pageSize
+  const end = isDesktop
+    ? projects.length
+    : Math.min(start + pageSize, projects.length)
+  const visibleItems = isDesktop ? folderItems : folderItems.slice(start, end)
+  const folderSize = isDesktop ? 1.45 : responsiveFolderSize
 
   useEffect(() => {
     const viewport = viewportRef.current
+    if (!viewport) return
 
-    if (isLaptop && viewport) {
+    if (isDesktop) {
       viewport.scrollLeft = (viewport.scrollWidth - viewport.clientWidth) / 2
+      return
     }
-  }, [isLaptop])
+
+    const rowWidth = isTablet ? 610 : 460
+    const maxSize = isTablet ? 1.45 : 1.1
+
+    const observer = new ResizeObserver(([entry]) => {
+      const size = (entry.contentRect.width - 12) / rowWidth
+      setResponsiveFolderSize(Math.min(maxSize, Math.max(0.3, size)))
+    })
+
+    observer.observe(viewport)
+
+    return () => observer.disconnect()
+  }, [isDesktop, isTablet])
 
   useEffect(() => {
     if (hash === '#projects') {
@@ -107,21 +125,11 @@ export default function Projects() {
 
       <div
         ref={viewportRef}
-        className={
-          isLaptop
-            ? 'mx-auto mt-6 max-w-6xl overflow-x-auto'
-            : 'mx-auto mt-4'
-        }
+        className="mx-auto mt-4 md:mt-6 lg:max-w-6xl lg:overflow-x-auto"
       >
-        <div
-          className={
-            isLaptop
-              ? 'grid min-h-[26rem] min-w-[60rem] place-items-center pb-8 pt-16'
-              : 'grid place-items-center pb-4 pt-20 md:pb-6 md:pt-24'
-          }
-        >
+        <div className="grid place-items-center pb-4 pt-20 md:min-h-[26rem] md:pb-8 md:pt-16 lg:min-w-[60rem]">
           <Folder
-            key={isLaptop ? 'laptop' : `${layout}-${start}`}
+            key={isDesktop ? 'wide' : `${layout}-${start}`}
             label="Projects"
             items={visibleItems}
             layout="row"
@@ -146,7 +154,7 @@ export default function Projects() {
         </div>
       </div>
 
-      {!isLaptop && (
+      {!isDesktop && (
         <div className="mx-auto mt-4 flex max-w-sm items-center justify-between gap-3">
           <button
             type="button"
@@ -161,7 +169,7 @@ export default function Projects() {
             aria-live="polite"
             className="text-center text-sm tabular-nums text-white/65"
           >
-            {pageSize === 1 ? end : `${start + 1}–${end}`} of {projects.length}
+            {start + 1}–{end} of {projects.length}
           </span>
 
           <button
