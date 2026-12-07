@@ -11,13 +11,13 @@ import Services from './components/Services'
 import Reviews from './components/Reviews'
 import Contact from './components/Contact'
 
-const portraits = import.meta.glob<string>('./assets/profile.png', {
+const portraits = import.meta.glob<string>('./assets/profile.webp', {
   eager: true,
   import: 'default',
   query: '?url',
 })
 
-const portrait = portraits['./assets/profile.png']
+const portrait = portraits['./assets/profile.webp']
 
 const tabletQuery = '(min-width: 48rem)'
 const desktopQuery = '(min-width: 64rem)'

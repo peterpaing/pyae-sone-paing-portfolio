@@ -1,9 +1,9 @@
-import stackWingImage from '../assets/projects/stackwing.png'
-import beikthanoImage from '../assets/projects/beikthano.png'
-import audiophileImage from '../assets/projects/audiophile.png'
-import currencyExchangeImage from '../assets/projects/money-exchange.png'
-import kanbanImage from '../assets/projects/KanbanTaskManagement.png'
-import archStudioImage from '../assets/projects/archStudio.png'
+import stackWingImage from '../assets/projects/stackwing.webp'
+import beikthanoImage from '../assets/projects/beikthano.webp'
+import audiophileImage from '../assets/projects/audiophile.webp'
+import currencyExchangeImage from '../assets/projects/money-exchange.webp'
+import kanbanImage from '../assets/projects/KanbanTaskManagement.webp'
+import archStudioImage from '../assets/projects/archStudio.webp'
 
 type Project = {
   slug: string

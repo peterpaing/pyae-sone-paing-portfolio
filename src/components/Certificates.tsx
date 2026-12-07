@@ -2,12 +2,12 @@ import { useRef, useState } from 'react'
 import { LuArrowLeft, LuArrowRight } from 'react-icons/lu'
 import CardSwap, { Card, type CardSwapHandle } from './CardSwap'
 
-import softwareEngineer from '../assets/certificates/Software Engineer Certificate.png'
-import backend from '../assets/certificates/Back-end.png'
-import frontend from '../assets/certificates/Front-end.png'
-import nextjs from '../assets/certificates/Nextjs.png'
-import typescript from '../assets/certificates/TypeScript.png'
-import aiEngineering from '../assets/certificates/Ai-engineering.png'
+import softwareEngineer from '../assets/certificates/Software Engineer Certificate.webp'
+import backend from '../assets/certificates/Back-end.webp'
+import frontend from '../assets/certificates/Front-end.webp'
+import nextjs from '../assets/certificates/Nextjs.webp'
+import typescript from '../assets/certificates/TypeScript.webp'
+import aiEngineering from '../assets/certificates/Ai-engineering.webp'
 
 const certificates = [
   { title: 'Software Engineer', issuer: 'HackerRank', image: softwareEngineer },

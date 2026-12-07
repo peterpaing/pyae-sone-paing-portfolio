@@ -133,7 +133,7 @@ export default function Projects() {
             label="Projects"
             items={visibleItems}
             layout="row"
-            color="#626b7a"
+            color="#1C1D1F"
             size={folderSize}
             open={isFolderOpen}
             onOpenChange={setIsFolderOpen}
