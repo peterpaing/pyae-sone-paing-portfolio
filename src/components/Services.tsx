@@ -5,7 +5,6 @@ import {
   LuSmartphone,
   LuStore,
 } from 'react-icons/lu'
-import PixelCard from './PixelCard'
 
 const bookingPage = import.meta.env.VITE_CAL_BOOKING_URL?.trim().replace(/\/+$/, '')
 
@@ -64,47 +63,41 @@ export default function Services() {
           className="mt-10 grid scroll-mt-8 gap-5 sm:grid-cols-2 xl:grid-cols-4"
         >
           {services.map(({ title, description, price, bookingSlug, icon: Icon }) => (
-            <PixelCard
+            <article
               key={bookingSlug}
-              variant="default"
-              theme="dark"
-              opacity={0.35}
-              noFocus
-              style={{ width: '100%', height: '100%' }}
+              className="flex min-h-72 min-w-0 flex-col rounded-[24px] bg-[linear-gradient(180deg,#17151c_0%,#0f0e13_100%)] p-6 shadow-[0_24px_48px_-24px_rgba(0,0,0,0.85),0_8px_18px_-10px_rgba(0,0,0,0.6),inset_0_0_0_1px_rgba(255,255,255,0.08),inset_0_1px_0_rgba(255,255,255,0.06)]"
             >
-              <article className="flex h-full min-h-72 w-full flex-col p-6">
-                <span className="grid size-11 place-items-center rounded-xl border border-white/10 bg-linear-to-b from-[#3a3644] to-[#27242f]">
-                  <Icon aria-hidden="true" className="size-5" />
-                </span>
+              <span className="grid size-11 place-items-center rounded-xl border border-white/10 bg-linear-to-b from-[#3a3644] to-[#27242f]">
+                <Icon aria-hidden="true" className="size-5" />
+              </span>
 
-                <h3 className="mt-5 font-display text-3xl leading-none">
-                  {title}
-                </h3>
+              <h3 className="mt-5 font-display text-3xl leading-none">
+                {title}
+              </h3>
 
-                <p className="mt-3 flex-1 text-sm leading-relaxed text-[#f4f4f5]/65">
-                  {description}
+              <p className="mt-3 flex-1 text-sm leading-relaxed text-[#f4f4f5]/65">
+                {description}
+              </p>
+
+              <p className="mt-6 border-t border-white/10 pt-4 text-lg font-semibold">
+                {price}
+              </p>
+
+              {bookingPage ? (
+                <a
+                  href={`${bookingPage}/${bookingSlug}`}
+                  aria-label={`Book an appointment for ${title}`}
+                  className="mt-4 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl border border-white/15 bg-[#27242f] px-3 py-2.5 text-center text-sm font-medium text-[#f4f4f5] hover:brightness-125 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#f4f4f5]"
+                >
+                  <LuCalendarDays aria-hidden="true" className="size-4 shrink-0" />
+                  Book an Appointment
+                </a>
+              ) : (
+                <p className="mt-4 text-sm text-[#f4f4f5]/65">
+                  Booking is currently unavailable.
                 </p>
-
-                <p className="mt-6 border-t border-white/10 pt-4 text-lg font-semibold">
-                  {price}
-                </p>
-
-                {bookingPage ? (
-                  <a
-                    href={`${bookingPage}/${bookingSlug}`}
-                    aria-label={`Book an appointment for ${title}`}
-                    className="mt-4 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl border border-white/15 bg-[#27242f] px-3 py-2.5 text-center text-sm font-medium text-[#f4f4f5] transition-[filter] hover:brightness-125 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#f4f4f5]"
-                  >
-                    <LuCalendarDays aria-hidden="true" className="size-4 shrink-0" />
-                    Book an Appointment
-                  </a>
-                ) : (
-                  <p className="mt-4 text-sm text-[#f4f4f5]/65">
-                    Booking is currently unavailable.
-                  </p>
-                )}
-              </article>
-            </PixelCard>
+              )}
+            </article>
           ))}
         </div>
       </div>
