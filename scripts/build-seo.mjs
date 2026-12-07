@@ -52,3 +52,15 @@ await writeFile(
   'dist/robots.txt',
   `User-agent: *\nAllow: /\n\nSitemap: ${origin}/sitemap.xml\n`,
 )
+
+const notFoundHtml = template
+  .replace(
+    /<title>[^<]*<\/title>/i,
+    '<title>Page Not Found | Pyae Sone Paing</title>',
+  )
+  .replace(
+    '</head>',
+    '    <meta name="robots" content="noindex" data-portfolio-404 />\n  </head>',
+  )
+
+await writeFile('dist/404.html', notFoundHtml)

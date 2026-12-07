@@ -84,7 +84,7 @@ export default function Contact() {
           Contact
         </h2>
 
-        <div className="mt-10 grid items-start gap-8 md:grid-cols-2 lg:gap-12">
+        <div className="mt-10 grid grid-cols-1 items-start gap-8 md:grid-cols-2 lg:gap-12">
           <form
             onSubmit={sendMessage}
             className="rounded-3xl border border-white/10 bg-white/[0.04] p-5 sm:p-7"
