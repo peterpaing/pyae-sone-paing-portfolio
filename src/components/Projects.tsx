@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
-import { useLocation, useNavigate } from 'react-router'
+import { Link, useLocation, useNavigate } from 'react-router'
 import { projects } from '../data/projects'
 import Folder from './Folder'
 
@@ -28,17 +28,25 @@ function subscribeToLayout(onChange: () => void) {
 const folderItems = projects.map((project) => ({
   title: project.title,
   content: (
-    <div className="flex h-full flex-col bg-zinc-950 text-white">
+    <Link
+      to={`/projects/${project.slug}`}
+      tabIndex={-1}
+      onClick={(event) => event.stopPropagation()}
+      className="flex h-full flex-col bg-zinc-950 text-white"
+    >
       <img
         src={project.image}
         alt=""
+        loading="lazy"
+        decoding="async"
         draggable={false}
         className="min-h-0 w-full flex-1 object-cover object-top"
       />
+
       <span className="flex min-h-12 items-center justify-center px-2 py-2 text-center text-lg font-semibold leading-tight">
         {project.title}
       </span>
-    </div>
+    </Link>
   ),
 }))
 

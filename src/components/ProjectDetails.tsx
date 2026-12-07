@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react'
+import { LuArrowLeft } from 'react-icons/lu'
 import { Link, useParams } from 'react-router'
 import { projects } from '../data/projects'
-import { LuArrowLeft } from 'react-icons/lu'
 
 export default function ProjectDetails() {
   const { slug } = useParams()
@@ -10,14 +10,8 @@ export default function ProjectDetails() {
   const title = project?.title ?? 'Project not found'
 
   useEffect(() => {
-    const previousTitle = document.title
-    document.title = `${title} | Pyae Sone Paing`
     window.scrollTo(0, 0)
     headingRef.current?.focus({ preventScroll: true })
-
-    return () => {
-      document.title = previousTitle
-    }
   }, [title])
 
   const links = [
@@ -59,6 +53,7 @@ export default function ProjectDetails() {
             <div className="mt-10 grid gap-8 md:grid-cols-[3fr_2fr]">
               <div>
                 <h2 className="font-display text-3xl">Overview</h2>
+
                 <p className="mt-3 max-w-prose leading-relaxed text-white/75">
                   {project.description}
                 </p>
@@ -82,6 +77,7 @@ export default function ProjectDetails() {
 
               <div>
                 <h2 className="font-display text-3xl">Technologies</h2>
+
                 <ul className="mt-3 flex flex-wrap gap-2">
                   {project.technologies.map((technology) => (
                     <li

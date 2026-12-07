@@ -7,14 +7,8 @@ export default function ReviewsPage() {
   const headingRef = useRef<HTMLHeadingElement>(null)
 
   useEffect(() => {
-    const previousTitle = document.title
-    document.title = 'All Reviews | Pyae Sone Paing'
     window.scrollTo(0, 0)
     headingRef.current?.focus({ preventScroll: true })
-
-    return () => {
-      document.title = previousTitle
-    }
   }, [])
 
   return (

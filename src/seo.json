@@ -1,0 +1,37 @@
+{
+  "origin": "https://www.pyaesonepaing.com",
+  "pages": {
+    "/": {
+      "title": "Pyae Sone Paing | Full-Stack Developer in Bangkok",
+      "description": "Pyae Sone Paing is a full-stack developer based in Bangkok, Thailand. Explore his React, Next.js, and Node.js projects and book a consultation."
+    },
+    "/projects/stackwing": {
+      "title": "StackWing | Pyae Sone Paing",
+      "description": "A full-stack job search app for developers with aggregated listings, application tracking, and AI-assisted matching."
+    },
+    "/projects/beikthano": {
+      "title": "Beikthano | Pyae Sone Paing",
+      "description": "An architecture and interiors studio website built with Next.js, featuring project galleries and studio information."
+    },
+    "/projects/audiophile-store": {
+      "title": "Audiophile Store | Pyae Sone Paing",
+      "description": "A responsive audio e-commerce frontend with product pages, a persistent shopping cart, and checkout form validation."
+    },
+    "/projects/currency-exchange": {
+      "title": "Currency Exchange App | Pyae Sone Paing",
+      "description": "A responsive currency dashboard with Frankfurter exchange rates, saved currency pairs, and conversion history."
+    },
+    "/projects/kanban-task-management": {
+      "title": "Kanban Task Management App | Pyae Sone Paing",
+      "description": "A responsive Kanban app with boards, tasks, subtasks, theme switching, and local persistence."
+    },
+    "/projects/arch-studio": {
+      "title": "Arch Studio | Pyae Sone Paing",
+      "description": "A multi-page architecture portfolio with project galleries, an interactive map, and a validated contact form."
+    },
+    "/reviews": {
+      "title": "Customer & Coworker Reviews | Pyae Sone Paing",
+      "description": "Read feedback from customers and coworkers who have worked with full-stack developer Pyae Sone Paing."
+    }
+  }
+}

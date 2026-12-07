@@ -79,11 +79,13 @@ export default function Certificates() {
               {certificates.map(({ title, issuer, image }) => (
                 <Card key={title}>
                   <img
-                src={image}
-                alt={`${title} certificate from ${issuer}`}
-                draggable={false}
-                className="block size-full object-cover object-center"
-                />
+                    src={image}
+                    alt={`${title} certificate from ${issuer}`}
+                    loading="lazy"
+                    decoding="async"
+                    draggable={false}
+                    className="block size-full object-cover object-center"
+                  />
                 </Card>
               ))}
             </CardSwap>
