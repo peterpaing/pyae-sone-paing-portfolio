@@ -382,7 +382,6 @@ const CardSwap = forwardRef<CardSwapHandle, CardSwapProps>(
     const slotRefs = useRef<(HTMLDivElement | null)[]>([]);
     const shadeRefs = useRef<(HTMLSpanElement | null)[]>([]);
     const apiRef = useRef<SwapApi | null>(null);
-    const settingsRef = useRef<Settings>(null as unknown as Settings);
 
     const cards = useMemo<ReactElement[]>(() => {
       const custom = Children.toArray(children).filter(isValidElement);
@@ -411,7 +410,7 @@ const CardSwap = forwardRef<CardSwapHandle, CardSwapProps>(
       [cardWidth, cardHeight, cardDistance, verticalDistance, depth, skewAmount, visible, hoverSpread]
     );
 
-    settingsRef.current = {
+    const settings: Settings = {
       width: cardWidth,
       height: cardHeight,
       dx: cardDistance,
@@ -432,6 +431,11 @@ const CardSwap = forwardRef<CardSwapHandle, CardSwapProps>(
       onCardClick,
       onChange
     };
+    const settingsRef = useRef(settings);
+
+    useIsomorphicLayoutEffect(() => {
+      settingsRef.current = settings;
+    });
 
     useImperativeHandle(
       ref,
