@@ -47,6 +47,15 @@ function subscribeToScreenSize(onChange: () => void) {
   }
 }
 
+function notifyPortfolioReady() {
+  const intro = document.getElementById('portfolio-intro')
+  if (!intro || intro.hidden) return
+
+  void document.fonts.ready.then(() => {
+    intro.dispatchEvent(new Event('portfolio-ready'))
+  })
+}
+
 export default function App() {
   const screenSize = useSyncExternalStore(
     subscribeToScreenSize,
@@ -84,6 +93,7 @@ export default function App() {
             size={size}
             strapLength={strapLength}
             intro={false}
+            onReady={notifyPortfolioReady}
           />
         </Hero>
       </div>

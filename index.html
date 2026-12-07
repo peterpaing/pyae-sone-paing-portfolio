@@ -4,9 +4,105 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>portfolio</title>
+    <title>Pyae Sone Paing | Full-Stack Developer in Bangkok</title>
+
+    <style>
+      #portfolio-intro {
+        --tear-edge: 0 50%, 8% 49.6%, 16% 50.8%, 24% 49.5%,
+          32% 50.5%, 40% 49.4%, 48% 50.7%, 56% 49.5%,
+          64% 50.4%, 72% 49.6%, 80% 50.7%, 90% 49.5%, 100% 50%;
+
+        position: fixed;
+        inset: 0;
+        z-index: 1000;
+        overflow: hidden;
+        background: #000;
+        color: #fff;
+      }
+
+      #portfolio-intro[data-reveal] {
+        background: transparent;
+        pointer-events: none;
+      }
+
+      .portfolio-intro__panel {
+        position: absolute;
+        inset: 0;
+        display: grid;
+        place-items: center;
+        background: #000;
+        font-family: "Bebas Neue", "Arial Narrow", sans-serif;
+        font-size: clamp(3rem, 12vw, 9rem);
+        font-weight: 400;
+        line-height: 1;
+        letter-spacing: 0.06em;
+        transition: transform 700ms cubic-bezier(0.76, 0, 0.24, 1);
+      }
+
+      .portfolio-intro__panel--top {
+        clip-path: polygon(0 0, var(--tear-edge), 100% 0);
+      }
+
+      .portfolio-intro__panel--bottom {
+        clip-path: polygon(var(--tear-edge), 100% 100%, 0 100%);
+      }
+
+      #portfolio-intro[data-reveal] .portfolio-intro__panel--top {
+        transform: translateY(-65%) rotate(-1.5deg);
+      }
+
+      #portfolio-intro[data-reveal] .portfolio-intro__panel--bottom {
+        transform: translateY(65%) rotate(1.5deg);
+      }
+    </style>
   </head>
+
   <body>
+    <div id="portfolio-intro" hidden aria-hidden="true">
+      <div class="portfolio-intro__panel portfolio-intro__panel--top">
+        <span>PORTFOLIO</span>
+      </div>
+      <div class="portfolio-intro__panel portfolio-intro__panel--bottom">
+        <span>PORTFOLIO</span>
+      </div>
+    </div>
+
+    <script>
+      (() => {
+        const intro = document.getElementById('portfolio-intro')
+        if (!intro) return
+
+        if (
+          window.location.pathname !== '/' ||
+          window.matchMedia('(prefers-reduced-motion: reduce)').matches
+        ) {
+          intro.remove()
+          return
+        }
+
+        intro.hidden = false
+
+        const startedAt = performance.now()
+        let revealing = false
+        const fallbackTimer = window.setTimeout(reveal, 3000)
+
+        intro.addEventListener('portfolio-ready', reveal, { once: true })
+
+        function reveal() {
+          if (revealing) return
+          revealing = true
+          window.clearTimeout(fallbackTimer)
+
+          const remaining = Math.max(0, 500 - (performance.now() - startedAt))
+
+          window.setTimeout(() => {
+            intro.dataset.reveal = ''
+            window.setTimeout(() => intro.remove(), 750)
+          }, remaining)
+        }
+      })()
+    </script>
+
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
