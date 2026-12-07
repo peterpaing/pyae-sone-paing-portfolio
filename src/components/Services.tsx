@@ -59,7 +59,7 @@ export default function Services() {
         </h2>
 
         <div
-          id="contact"
+          id="service-booking"
           className="mt-10 grid scroll-mt-8 gap-5 sm:grid-cols-2 xl:grid-cols-4"
         >
           {services.map(({ title, description, price, bookingSlug, icon: Icon }) => (
