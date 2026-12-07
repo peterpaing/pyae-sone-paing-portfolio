@@ -5,14 +5,16 @@ import '@fontsource/bebas-neue/400.css'
 import './index.css'
 import App from './App.tsx'
 import ProjectDetails from './components/ProjectDetails'
+import ReviewsPage from './components/ReviewsPage'
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <BrowserRouter>
       <Routes>
-        <Route path="/" element={<App />} />
-        <Route path="/projects/:slug" element={<ProjectDetails />} />
-      </Routes>
+      <Route path="/" element={<App />} />
+      <Route path="/projects/:slug" element={<ProjectDetails />} />
+      <Route path="/reviews" element={<ReviewsPage />} />
+    </Routes>
     </BrowserRouter>
   </StrictMode>,
 )
